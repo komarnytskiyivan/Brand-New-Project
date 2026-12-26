@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { SESSION_KEY, AuthProvider } from '@/auth';
+import { SESSION_KEY, AuthProvider, USERS_KEY, hashPassword } from '@/auth';
 import Register from './register';
 
 const renderRegister = () =>
@@ -51,11 +51,19 @@ describe('Register', () => {
   });
 
   it('rejects duplicate emails', async () => {
+    // Seed an existing user
+    const salt = 'testsalt';
+    const hash = await hashPassword('password123', salt);
+    window.localStorage.setItem(
+      USERS_KEY,
+      JSON.stringify([{ id: 'u1', name: 'Existing', email: 'jane@test.dev', salt, passwordHash: hash }])
+    );
+
     renderRegister();
 
-    fireEvent.change(screen.getByLabelText(/full name/i), { target: { value: 'Demo User' } });
+    fireEvent.change(screen.getByLabelText(/full name/i), { target: { value: 'Jane Doe' } });
     fireEvent.change(screen.getByLabelText(/email address/i), {
-      target: { value: 'demo@aether.dev' },
+      target: { value: 'jane@test.dev' },
     });
     fireEvent.change(screen.getByLabelText(/^password$/i), { target: { value: 'password123' } });
     fireEvent.click(screen.getByRole('button', { name: /create account/i }));

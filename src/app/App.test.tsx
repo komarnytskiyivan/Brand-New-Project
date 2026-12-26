@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import App from './App';
 import { router } from './router';
+import { hashPassword, USERS_KEY } from '@/auth';
 
 const renderApp = () => {
   render(<App />);
@@ -11,6 +12,12 @@ describe('App', () => {
   beforeEach(async () => {
     vi.clearAllMocks();
     window.localStorage.clear();
+    const salt = 'testsalt';
+    const hash = await hashPassword('password123', salt);
+    window.localStorage.setItem(
+      USERS_KEY,
+      JSON.stringify([{ id: 'u1', name: 'Test User', email: 'test@example.com', salt, passwordHash: hash }])
+    );
     await router.navigate('/');
     document.body.innerHTML = '';
   });
@@ -79,7 +86,7 @@ describe('App', () => {
     });
   });
 
-  it('signs in with the demo account and opens the dashboard', async () => {
+  it('signs in with a registered account and opens the dashboard', async () => {
     renderApp();
 
     const signInLinks = screen.getAllByRole('link', { name: 'Sign in' });
@@ -89,7 +96,10 @@ describe('App', () => {
       expect(screen.getByLabelText(/email address/i)).toBeInTheDocument();
     });
 
-    fireEvent.click(screen.getByRole('button', { name: /use demo/i }));
+    fireEvent.change(screen.getByLabelText(/email address/i), {
+      target: { value: 'test@example.com' },
+    });
+    fireEvent.change(screen.getByLabelText(/^password$/i), { target: { value: 'password123' } });
     fireEvent.click(screen.getByRole('button', { name: /sign in/i }));
 
     await waitFor(() => {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, LogIn, Mail, UserPlus } from 'lucide-react';
-import { DEMO_EMAIL, DEMO_PASSWORD, useAuth } from '@/auth';
+import { useAuth } from '@/auth';
 
 interface LoginLocationState {
   from?: { pathname: string };
@@ -21,12 +21,6 @@ export default function Login() {
   const [submitting, setSubmitting] = useState(false);
 
   const redirectTo = (location.state as LoginLocationState | null)?.from?.pathname ?? '/dashboard';
-
-  const fillDemo = () => {
-    setEmail(DEMO_EMAIL);
-    setPassword(DEMO_PASSWORD);
-    setError('');
-  };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -77,26 +71,6 @@ export default function Login() {
             <div>
               <h1 className="text-2xl font-bold text-white">Sign in</h1>
               <p className="text-sm text-slate-400">Welcome back to Aether</p>
-            </div>
-          </div>
-
-          <div className="mb-6 rounded-xl border border-brand-500/20 bg-brand-500/10 p-4">
-            <div className="flex items-start justify-between gap-4">
-              <div className="min-w-0">
-                <p className="text-xs font-semibold text-brand-300">Demo account</p>
-                <p className="mt-1 text-xs text-slate-400">
-                  {DEMO_EMAIL}
-                  <br />
-                  {DEMO_PASSWORD}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={fillDemo}
-                className="shrink-0 rounded-lg border border-brand-500/30 px-3 py-2 text-xs font-semibold text-brand-300 transition-colors hover:bg-brand-500/20"
-              >
-                Use demo
-              </button>
             </div>
           </div>
 

@@ -40,9 +40,6 @@ interface AuthContextValue {
 export const USERS_KEY = 'aether.auth.users';
 export const SESSION_KEY = 'aether.auth.session';
 
-export const DEMO_EMAIL = 'demo@aether.dev';
-export const DEMO_PASSWORD = 'demo1234';
-
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 function readStorage<T>(key: string, fallback: T): T {
@@ -88,17 +85,6 @@ export async function hashPassword(password: string, salt: string): Promise<stri
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-async function createDemoUser(): Promise<StoredUser> {
-  const salt = createId();
-  return {
-    id: 'demo-user',
-    name: 'Demo User',
-    email: DEMO_EMAIL,
-    salt,
-    passwordHash: await hashPassword(DEMO_PASSWORD, salt),
-  };
-}
-
 function readUsers(): StoredUser[] {
   const users = readStorage<StoredUser[] | null>(USERS_KEY, null);
   return Array.isArray(users) ? users : [];
@@ -113,11 +99,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (readyRef.current) return readyRef.current;
 
     readyRef.current = (async () => {
-      const users = readUsers();
-      if (users.length === 0) {
-        const demo = await createDemoUser();
-        writeStorage(USERS_KEY, [demo]);
-      }
+const users = readUsers();
+if (users.length === 0) {
+  writeStorage(USERS_KEY, []);
+}
 
       const storedSession = readStorage<Session | null>(SESSION_KEY, null);
       if (storedSession) {

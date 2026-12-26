@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { createBrowserRouter } from 'react-router-dom';
+import { createHashRouter } from 'react-router-dom';
 import { Layout } from '@/components/layout';
 import { ProtectedRoute } from '@/auth';
 import { CrmLayout } from '@/crm/layouts/CrmLayout';
@@ -12,7 +12,7 @@ const lazyPage = (loader: () => Promise<{ default: ComponentType }>) => async ()
   return { Component: mod.default };
 };
 
-export const router = createBrowserRouter(
+export const router = createHashRouter(
   [
     {
       path: '/',
@@ -52,6 +52,7 @@ export const router = createBrowserRouter(
           ],
         },
         {
+          path: 'crm',
           element: <CrmLayout />,
           children: [
             {

@@ -31,6 +31,7 @@ function htmlMinifier(): Plugin {
 const analyze = process.env.ANALYZE === '1';
 
 export default defineConfig({
+  base: process.env.VITE_BASE || '/',
   plugins: [
     react(),
     tailwindcss(),

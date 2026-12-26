@@ -68,7 +68,7 @@ export default function Dashboard() {
           </div>
         </header>
 
-        <div className="grid md:grid-cols-4 gap-6 mb-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {metrics.map((m) => (
             <div
               key={m.label}

@@ -51,7 +51,7 @@ export function Navbar({ onThemeToggle, isDark }: NavbarProps) {
             </Link>
           </div>
 
-          <div className="hidden xl:flex items-center gap-5 lg:gap-6">
+          <div className="hidden lg:flex items-center gap-5 lg:gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.name}

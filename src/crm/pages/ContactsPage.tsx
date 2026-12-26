@@ -173,7 +173,7 @@ export default function ContactsPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[960px] text-left">
+            <table className="w-full min-w-[720px] text-left">
               <thead>
                 <tr className="border-b border-white/10 text-xs uppercase tracking-wider text-slate-400">
                   <th scope="col" className="px-6 py-3 font-medium">

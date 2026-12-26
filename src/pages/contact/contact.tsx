@@ -87,7 +87,7 @@ export default function Contact() {
                 <input
                   id="name"
                   type="text"
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors"
                   value={formData.name}
                   onChange={(e) => handleChange(e, 'name')}
                   placeholder="Jane Doe"
@@ -102,7 +102,7 @@ export default function Contact() {
                 <input
                   id="email"
                   type="email"
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors"
                   value={formData.email}
                   onChange={(e) => handleChange(e, 'email')}
                   placeholder="jane@company.com"
@@ -117,7 +117,7 @@ export default function Contact() {
                 <input
                   id="company"
                   type="text"
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors"
                   value={formData.company}
                   onChange={(e) => handleChange(e, 'company')}
                   placeholder="Acme Inc."
@@ -131,7 +131,7 @@ export default function Contact() {
                 <textarea
                   id="message"
                   rows={5}
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors"
                   value={formData.message}
                   onChange={(e) => handleChange(e, 'message')}
                   placeholder="Tell us about your project..."

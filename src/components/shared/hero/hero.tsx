@@ -4,7 +4,7 @@ export function Hero() {
   return (
     <section className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(14,165,233,0.15),transparent_50%)] pointer-events-none" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[600px] bg-brand-500/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1200px] h-[600px] bg-brand-500/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
@@ -57,7 +57,7 @@ export function Hero() {
             <div className="relative z-10">
               <div className="absolute inset-0 bg-gradient-to-br from-brand-500/20 to-purple-600/20 rounded-3xl blur-2xl transform scale-110" />
               <div className="relative rounded-3xl border border-white/10 bg-slate-900/80 backdrop-blur-lg p-1 shadow-2xl overflow-hidden">
-                <div className="grid grid-cols-3 gap-1">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-1">
                   {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
                     <div
                       key={i}

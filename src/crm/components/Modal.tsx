@@ -40,7 +40,7 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
+            className="rounded-lg p-3 text-slate-400 transition-colors hover:bg-white/5 hover:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
             aria-label="Close modal"
           >
             <X className="h-5 w-5" />

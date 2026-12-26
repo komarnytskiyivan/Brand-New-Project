@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Brand New Project</title>
+    <script type="text/javascript">
+      // SPA fallback for GitHub Pages: rewrite all 404s to index.html
+      // preserving the path so React Router can render the right route.
+      (function () {
+        var path = window.location.pathname;
+        var base = '/Brand-New-Project/';
+        if (path.indexOf(base) === 0) {
+          window.location.replace(base + 'index.html#' + path.slice(base.length));
+        } else {
+          window.location.replace(base + 'index.html');
+        }
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

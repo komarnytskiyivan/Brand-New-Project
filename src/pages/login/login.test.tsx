@@ -25,7 +25,9 @@ describe('Login', () => {
     const hash = await hashPassword('password123', salt);
     window.localStorage.setItem(
       USERS_KEY,
-      JSON.stringify([{ id: 'u1', name: 'Test User', email: 'test@example.com', salt, passwordHash: hash }])
+      JSON.stringify([
+        { id: 'u1', name: 'Test User', email: 'test@example.com', salt, passwordHash: hash },
+      ])
     );
   });
 

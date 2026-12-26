@@ -99,10 +99,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (readyRef.current) return readyRef.current;
 
     readyRef.current = (async () => {
-const users = readUsers();
-if (users.length === 0) {
-  writeStorage(USERS_KEY, []);
-}
+      const users = readUsers();
+      if (users.length === 0) {
+        writeStorage(USERS_KEY, []);
+      }
 
       const storedSession = readStorage<Session | null>(SESSION_KEY, null);
       if (storedSession) {

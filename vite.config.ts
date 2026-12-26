@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { copyFile } from 'node:fs/promises';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -28,6 +29,20 @@ function htmlMinifier(): Plugin {
   };
 }
 
+function spaFallback(): Plugin {
+  return {
+    name: 'spa-fallback',
+    apply: 'build',
+    closeBundle: {
+      order: 'post',
+      handler: async () => {
+        const dist = path.resolve(import.meta.dirname, 'dist');
+        await copyFile(path.join(dist, 'index.html'), path.join(dist, '404.html'));
+      },
+    },
+  };
+}
+
 const analyze = process.env.ANALYZE === '1';
 
 export default defineConfig({
@@ -36,6 +51,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     htmlMinifier(),
+    spaFallback(),
     ...(analyze
       ? [
           visualizer({

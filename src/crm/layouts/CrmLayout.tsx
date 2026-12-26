@@ -2,6 +2,7 @@ import { LayoutDashboard, Contact, LogOut } from 'lucide-react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/auth';
 import { Toast } from '@/components/shared/toast';
+import { ContactsProvider } from '../ContactsContext';
 import { getInitials } from '../utils';
 
 const navItems = [
@@ -83,7 +84,9 @@ export function CrmLayout() {
         </aside>
 
         <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
-          <Outlet />
+          <ContactsProvider>
+            <Outlet />
+          </ContactsProvider>
         </main>
       </div>
     </div>

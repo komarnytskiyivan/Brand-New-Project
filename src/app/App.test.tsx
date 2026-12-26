@@ -1,14 +1,17 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import App from './App';
+import { router } from './router';
 
 const renderApp = () => {
   render(<App />);
 };
 
 describe('App', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     vi.clearAllMocks();
+    window.localStorage.clear();
+    await router.navigate('/');
     document.body.innerHTML = '';
   });
 
@@ -65,16 +68,35 @@ describe('App', () => {
     });
   });
 
-  it('navigates to dashboard page', async () => {
+  it('redirects to sign in when visiting the dashboard unauthenticated', async () => {
     renderApp();
 
     const dashboardLinks = screen.getAllByRole('link', { name: 'Dashboard' });
-    expect(dashboardLinks.length).toBeGreaterThanOrEqual(1);
     fireEvent.click(dashboardLinks[0]);
 
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: /dashboard/i })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /sign in/i })).toBeInTheDocument();
     });
+  });
+
+  it('signs in with the demo account and opens the dashboard', async () => {
+    renderApp();
+
+    const signInLinks = screen.getAllByRole('link', { name: 'Sign in' });
+    fireEvent.click(signInLinks[0]);
+
+    await waitFor(() => {
+      expect(screen.getByLabelText(/email address/i)).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /use demo/i }));
+    fireEvent.click(screen.getByRole('button', { name: /sign in/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument();
+    });
+
+    expect(screen.getByText(/welcome back/i)).toBeInTheDocument();
   });
 
   it('navigates to features page', async () => {

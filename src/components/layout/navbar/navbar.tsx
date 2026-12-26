@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Moon, Sun } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Menu, X, Moon, Sun, LogOut } from 'lucide-react';
+import { useAuthOptional } from '@/auth';
+import { getInitials } from '@/crm/utils';
 
 const navLinks = [
   { name: 'Home', href: '/' },
@@ -9,6 +11,7 @@ const navLinks = [
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
   { name: 'Dashboard', href: '/dashboard' },
+  { name: 'CRM', href: '/crm' },
 ];
 
 export interface NavbarProps {
@@ -19,10 +22,18 @@ export interface NavbarProps {
 export function Navbar({ onThemeToggle, isDark }: NavbarProps) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const auth = useAuthOptional();
+  const user = auth?.user ?? null;
 
   useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
+
+  const handleLogout = () => {
+    auth?.logout();
+    navigate('/', { replace: true });
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-slate-950/80 backdrop-blur-md">
@@ -40,7 +51,7 @@ export function Navbar({ onThemeToggle, isDark }: NavbarProps) {
             </Link>
           </div>
 
-          <div className="hidden md:flex items-center gap-6 lg:gap-8">
+          <div className="hidden xl:flex items-center gap-5 lg:gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -52,16 +63,38 @@ export function Navbar({ onThemeToggle, isDark }: NavbarProps) {
                 {link.name}
               </Link>
             ))}
-            <Link
-              to="/contact"
-              className="shrink-0 px-5 py-2.5 rounded-full bg-brand-700 text-white text-sm font-semibold hover:bg-brand-800 transition-colors shadow-lg shadow-brand-700/25 hover:shadow-brand-800/40"
-            >
-              Get Started
-            </Link>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            {user ? (
+              <div className="hidden items-center gap-2 md:flex">
+                <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 py-1.5 pl-1.5 pr-3">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-500/20 text-xs font-semibold text-brand-300">
+                    {getInitials(user.name)}
+                  </div>
+                  <span className="max-w-[9rem] truncate text-xs font-medium text-slate-300">
+                    {user.name}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  aria-label="Sign out"
+                  className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
+                >
+                  <LogOut className="h-4 w-4" />
+                </button>
+              </div>
+            ) : (
+              <Link
+                to="/login"
+                className="hidden shrink-0 text-sm font-medium text-slate-300 transition-colors hover:text-white md:inline"
+              >
+                Sign in
+              </Link>
+            )}
             <button
+              type="button"
               onClick={onThemeToggle}
               className="p-3 rounded-lg bg-white/5 text-white hover:bg-white/10 transition-colors"
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -69,7 +102,8 @@ export function Navbar({ onThemeToggle, isDark }: NavbarProps) {
               {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
             <button
-              className="md:hidden p-3 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
+              type="button"
+              className="lg:hidden p-3 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
               onClick={() => setOpen((prev) => !prev)}
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
@@ -83,7 +117,7 @@ export function Navbar({ onThemeToggle, isDark }: NavbarProps) {
 
       <div
         id="mobile-menu"
-        className={`md:hidden border-t border-white/5 bg-slate-950/95 backdrop-blur-md px-4 pb-6 overflow-y-auto max-h-[70vh] transition-all duration-300 ${
+        className={`lg:hidden border-t border-white/5 bg-slate-950/95 backdrop-blur-md px-4 pb-6 overflow-y-auto max-h-[70vh] transition-all duration-300 ${
           open ? 'visible opacity-100' : 'hidden'
         }`}
       >
@@ -100,6 +134,37 @@ export function Navbar({ onThemeToggle, isDark }: NavbarProps) {
               {link.name}
             </Link>
           ))}
+
+          {user ? (
+            <div className="mt-2 flex items-center justify-between gap-3 rounded-xl bg-white/5 px-3 py-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-500/20 text-sm font-semibold text-brand-300">
+                  {getInitials(user.name)}
+                </div>
+                <div className="min-w-0">
+                  <div className="truncate text-sm font-medium text-white">{user.name}</div>
+                  <div className="truncate text-xs text-slate-400">{user.email}</div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleLogout}
+                aria-label="Sign out"
+                className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
+              >
+                <LogOut className="h-4 w-4" />
+              </button>
+            </div>
+          ) : (
+            <Link
+              to="/login"
+              onClick={() => setOpen(false)}
+              className="mt-2 rounded-lg px-3 py-3 text-base font-medium text-slate-300 hover:bg-white/5 hover:text-white"
+            >
+              Sign in
+            </Link>
+          )}
+
           <Link
             to="/contact"
             onClick={() => setOpen(false)}

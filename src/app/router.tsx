@@ -1,7 +1,11 @@
 import type { ComponentType } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import { Layout } from '@/components/layout';
+import { ProtectedRoute } from '@/auth';
+import { CrmLayout } from '@/crm/layouts/CrmLayout';
 import Home from '@/pages/home/home';
+import Login from '@/pages/login/login';
+import Register from '@/pages/register/register';
 
 const lazyPage = (loader: () => Promise<{ default: ComponentType }>) => async () => {
   const mod = await loader();
@@ -24,16 +28,41 @@ export const router = createBrowserRouter(
           lazy: lazyPage(() => import('@/pages/contact/contact')),
         },
         {
-          path: 'dashboard',
-          lazy: () => import('@/pages/dashboard/dashboard').then((m) => ({ Component: m.default })),
-        },
-        {
           path: 'features',
           lazy: lazyPage(() => import('@/pages/features/features')),
         },
         {
           path: 'pricing',
           lazy: lazyPage(() => import('@/pages/pricing/pricing')),
+        },
+      ],
+    },
+    { path: 'login', element: <Login /> },
+    { path: 'register', element: <Register /> },
+    {
+      element: <ProtectedRoute />,
+      children: [
+        {
+          element: <Layout />,
+          children: [
+            {
+              path: 'dashboard',
+              lazy: lazyPage(() => import('@/pages/dashboard/dashboard')),
+            },
+          ],
+        },
+        {
+          element: <CrmLayout />,
+          children: [
+            {
+              index: true,
+              lazy: lazyPage(() => import('@/crm/pages/CrmOverview')),
+            },
+            {
+              path: 'contacts',
+              lazy: lazyPage(() => import('@/crm/pages/ContactsPage')),
+            },
+          ],
         },
       ],
     },

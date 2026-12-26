@@ -1,11 +1,12 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, BarChart3, Users, ShieldCheck, Rocket } from 'lucide-react';
+import { LayoutDashboard, BarChart3, Users, ShieldCheck, Rocket, Contact } from 'lucide-react';
 
 const navItems = [
   { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
   { name: 'Analytics', href: '/dashboard', icon: BarChart3 },
   { name: 'Team', href: '/dashboard', icon: Users },
   { name: 'Security', href: '/dashboard', icon: ShieldCheck },
+  { name: 'CRM', href: '/crm', icon: Contact },
 ];
 
 const metrics = [

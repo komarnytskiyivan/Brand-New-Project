@@ -148,8 +148,10 @@ export default function Contact() {
                     : 'bg-brand-700 text-white shadow-xl shadow-brand-700/30 hover:bg-brand-800 hover:shadow-brand-800/50'
                 }`}
               >
-                {submitting ? 'Sending...' : 'Send message'}
-                {submitting ? null : <Send className="w-4 h-4 ml-1" />}
+                <span className="flex items-center justify-center gap-1 whitespace-nowrap">
+                  {submitting ? 'Sending...' : 'Send message'}
+                  {submitting ? null : <Send className="w-4 h-4" />}
+                </span>
               </button>
             </form>
 
